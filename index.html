@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark Aether Services — BO7 Zombies Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --orange:#E8621A;--orange-d:rgba(232,98,26,0.18);--orange-g:rgba(232,98,26,0.06);
+  --bg:#080b0f;--s1:#0e1117;--s2:#141820;--s3:#1c2130;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.11);--border3:rgba(255,255,255,0.18);
+  --text:#e2e0d8;--muted:#6e6c63;--muted2:#9e9c93;
+  --green:#3ecf8e;--red:#e8454a;--blue:#4e9eff;--purple:#c084fc;
+  --fh:'Rajdhani',sans-serif;--fm:'Share Tech Mono',monospace;--fb:'Barlow',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);min-height:100vh;overflow-x:hidden}
+
+/* SCANLINE OVERLAY */
+body::before{
+  content:'';position:fixed;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);
+  pointer-events:none;z-index:1000;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  background:rgba(8,11,15,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0 32px;height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-skull{
+  width:32px;height:32px;background:var(--orange-d);border:1px solid rgba(232,98,26,0.4);
+  border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:15px;
+}
+.nav-title{font-family:var(--fh);font-size:18px;font-weight:700;color:var(--text);letter-spacing:.5px}
+.nav-sub{font-family:var(--fm);font-size:9px;color:var(--orange);letter-spacing:2px;margin-top:1px}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-link{
+  padding:7px 14px;border-radius:5px;font-family:var(--fm);font-size:11px;letter-spacing:1px;
+  color:var(--muted2);background:transparent;border:none;cursor:pointer;
+  transition:color .15s,background .15s;text-decoration:none;
+}
+.nav-link:hover{color:var(--text);background:var(--s2)}
+.nav-link.active{color:var(--orange)}
+.nav-cta{
+  background:var(--orange);color:#fff;border:none;padding:8px 18px;
+  border-radius:5px;font-family:var(--fh);font-size:14px;font-weight:600;
+  cursor:pointer;letter-spacing:.5px;transition:opacity .15s;
+}
+.nav-cta:hover{opacity:.85}
+.nav-online{display:flex;align-items:center;gap:6px;font-family:var(--fm);font-size:10px;color:var(--green);padding:6px 12px;background:rgba(62,207,142,.08);border:1px solid rgba(62,207,142,.2);border-radius:20px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* PAGES */
+.page{display:none;padding-top:60px}
+.page.active{display:block}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;padding:80px 24px 60px;text-align:center;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 30%, rgba(232,98,26,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 20% 80%, rgba(78,158,255,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 70%, rgba(192,132,252,0.03) 0%, transparent 60%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 40%, black 0%, transparent 75%);
+}
+.hero-eyebrow{
+  font-family:var(--fm);font-size:11px;letter-spacing:3px;color:var(--orange);
+  border:1px solid rgba(232,98,26,0.3);background:var(--orange-d);
+  padding:5px 16px;border-radius:3px;margin-bottom:28px;
+  animation:fadeUp .6s ease both;
+}
+.hero-title{
+  font-family:var(--fh);font-size:clamp(42px,8vw,88px);font-weight:700;
+  line-height:.95;letter-spacing:-1px;color:var(--text);
+  margin-bottom:10px;
+  animation:fadeUp .6s .1s ease both;
+}
+.hero-title span{color:var(--orange)}
+.hero-subtitle{
+  font-size:clamp(15px,2.5vw,19px);color:var(--muted2);font-weight:300;
+  max-width:560px;line-height:1.6;margin-bottom:44px;
+  animation:fadeUp .6s .2s ease both;
+}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:fadeUp .6s .3s ease both}
+.btn-big{
+  padding:14px 32px;border-radius:7px;font-family:var(--fh);font-size:17px;font-weight:600;
+  letter-spacing:.5px;cursor:pointer;transition:all .15s;
+}
+.btn-big.primary{background:var(--orange);color:#fff;border:none}
+.btn-big.primary:hover{opacity:.88;transform:translateY(-1px)}
+.btn-big.ghost{background:transparent;color:var(--text);border:1px solid var(--border3)}
+.btn-big.ghost:hover{background:var(--s2);border-color:var(--orange);color:var(--orange)}
+.hero-stats{
+  display:flex;gap:40px;margin-top:72px;
+  animation:fadeUp .6s .4s ease both;
+}
+.h-stat{text-align:center}
+.h-stat-num{font-family:var(--fh);font-size:32px;font-weight:700;color:var(--orange)}
+.h-stat-label{font-family:var(--fm);font-size:10px;color:var(--muted);letter-spacing:1.5px;margin-top:2px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* SERVICES SECTION */
+.section{padding:80px 32px;max-width:1100px;margin:0 auto}
+.section-head{text-align:center;margin-bottom:60px}
+.eyebrow{font-family:var(--fm);font-size:10px;letter-spacing:3px;color:var(--orange);margin-bottom:14px}
+.section-title{font-family:var(--fh);font-size:clamp(28px,4vw,46px);font-weight:700;line-height:1.1;margin-bottom:14px}
+.section-desc{font-size:16px;color:var(--muted2);max-width:520px;margin:0 auto;line-height:1.65;font-weight:300}
+
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.svc-card{
+  background:var(--s1);border:1px solid var(--border);border-radius:12px;
+  padding:28px 24px;position:relative;overflow:hidden;
+  transition:border-color .2s,transform .2s;cursor:default;
+}
+.svc-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 40% at 50% 0%, rgba(232,98,26,0.06) 0%, transparent 70%);
+  opacity:0;transition:opacity .3s;
+}
+.svc-card:hover{border-color:rgba(232,98,26,0.35);transform:translateY(-3px)}
+.svc-card:hover::before{opacity:1}
+.svc-card.featured{border-color:rgba(232,98,26,0.4);background:linear-gradient(160deg,var(--s2),var(--s1))}
+.svc-badge{
+  display:inline-block;font-family:var(--fm);font-size:9px;letter-spacing:1.5px;
+  padding:3px 10px;border-radius:3px;margin-bottom:16px;
+}
+.badge-hot{background:var(--orange-d);color:var(--orange);border:1px solid rgba(232,98,26,.3)}
+.badge-pop{background:rgba(62,207,142,.1);color:var(--green);border:1px solid rgba(62,207,142,.25)}
+.badge-new{background:rgba(78,158,255,.1);color:var(--blue);border:1px solid rgba(78,158,255,.25)}
+.svc-icon{font-size:28px;margin-bottom:14px;display:block}
+.svc-name{font-family:var(--fh);font-size:20px;font-weight:700;margin-bottom:8px}
+.svc-desc{font-size:13px;color:var(--muted2);line-height:1.6;margin-bottom:20px;font-weight:300}
+.svc-features{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:24px}
+.svc-features li{
+  font-family:var(--fm);font-size:11px;color:var(--muted2);
+  padding-left:16px;position:relative;
+}
+.svc-features li::before{content:'›';position:absolute;left:0;color:var(--orange)}
+.svc-cta{
+  width:100%;padding:10px;background:transparent;border:1px solid var(--border3);
+  border-radius:6px;color:var(--text);font-family:var(--fh);font-size:14px;font-weight:600;
+  cursor:pointer;letter-spacing:.5px;transition:all .15s;
+}
+.svc-cta:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+
+/* HOW IT WORKS */
+.how-section{background:var(--s1);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0}
+.step{
+  padding:40px 28px;position:relative;
+  border-right:1px solid var(--border);
+}
+.step:last-child{border-right:none}
+.step-num{
+  font-family:var(--fm);font-size:11px;color:var(--orange);letter-spacing:2px;margin-bottom:16px;
+}
+.step-icon{font-size:26px;margin-bottom:14px;display:block}
+.step-title{font-family:var(--fh);font-size:18px;font-weight:600;margin-bottom:8px}
+.step-text{font-size:13px;color:var(--muted2);line-height:1.65;font-weight:300}
+
+/* QUEUE PAGE */
+.queue-page-wrap{max-width:820px;margin:0 auto;padding:40px 24px 80px}
+.page-hero{
+  padding:48px 0 36px;border-bottom:1px solid var(--border);margin-bottom:40px;
+}
+.page-hero h1{font-family:var(--fh);font-size:clamp(28px,5vw,46px);font-weight:700;margin-bottom:8px}
+.page-hero p{font-size:15px;color:var(--muted2);font-weight:300;line-height:1.6}
+
+/* BOOKING FORM */
+.booking-card{
+  background:var(--s1);border:1px solid var(--border);border-radius:12px;
+  padding:32px 28px;margin-bottom:32px;
+}
+.book-section-title{
+  font-family:var(--fh);font-size:16px;font-weight:600;margin-bottom:18px;
+  padding-bottom:12px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+}
+.book-num{
+  width:22px;height:22px;background:var(--orange-d);border:1px solid rgba(232,98,26,.35);
+  border-radius:4px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--fm);font-size:10px;color:var(--orange);flex-shrink:0;
+}
+.svc-select-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:0}
+.svc-opt{
+  background:var(--bg);border:1px solid var(--border2);border-radius:8px;
+  padding:14px 12px;cursor:pointer;transition:all .15s;text-align:center;
+  position:relative;user-select:none;
+}
+.svc-opt:hover{border-color:var(--border3);background:var(--s2)}
+.svc-opt.sel{border-color:var(--orange);background:var(--orange-g)}
+.svc-opt.sel::after{
+  content:'✓';position:absolute;top:6px;right:8px;
+  font-size:10px;color:var(--orange);font-family:var(--fm);
+}
+.svc-opt-icon{font-size:22px;margin-bottom:8px}
+.svc-opt-name{font-family:var(--fh);font-size:13px;font-weight:600;margin-bottom:2px}
+.svc-opt-sub{font-size:10px;color:var(--muted);font-family:var(--fm)}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:0}
+.form-grid.cols1{grid-template-columns:1fr}
+.form-grid.cols3{grid-template-columns:1fr 1fr 1fr}
+.fgroup{display:flex;flex-direction:column;gap:6px}
+.fgroup label{font-family:var(--fm);font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+.fgroup input,.fgroup select,.fgroup textarea{
+  background:var(--bg);border:1px solid var(--border2);border-radius:7px;
+  padding:10px 14px;color:var(--text);font-family:var(--fb);font-size:14px;
+  outline:none;transition:border-color .15s;width:100%;
+}
+.fgroup select{-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236e6c63' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+.fgroup select option{background:#0e1117}
+.fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{border-color:var(--orange)}
+.fgroup textarea{resize:vertical;min-height:80px;font-size:13px;line-height:1.6}
+
+.diff-row{display:flex;gap:8px}
+.diff-b{
+  flex:1;padding:10px 6px;background:var(--bg);border:1px solid var(--border2);
+  border-radius:6px;color:var(--muted2);font-family:var(--fm);font-size:11px;
+  cursor:pointer;transition:all .15s;text-align:center;letter-spacing:.5px;
+}
+.diff-b:hover{border-color:var(--border3);color:var(--text)}
+.diff-b.dn{border-color:var(--green);color:var(--green);background:rgba(62,207,142,.08)}
+.diff-b.dh{border-color:var(--orange);color:var(--orange);background:var(--orange-d)}
+.diff-b.dnm{border-color:var(--red);color:var(--red);background:rgba(232,69,74,.08)}
+
+.submit-area{display:flex;align-items:center;gap:14px;margin-top:0;flex-wrap:wrap}
+.btn-submit{
+  background:var(--orange);color:#fff;border:none;padding:13px 32px;
+  border-radius:7px;font-family:var(--fh);font-size:16px;font-weight:700;
+  cursor:pointer;letter-spacing:.5px;transition:all .15s;
+}
+.btn-submit:hover{opacity:.88;transform:translateY(-1px)}
+.btn-submit:active{transform:scale(.97)}
+.btn-clear{
+  background:transparent;color:var(--muted2);border:1px solid var(--border2);
+  border-radius:7px;padding:13px 20px;font-family:var(--fh);font-size:15px;
+  cursor:pointer;transition:all .15s;
+}
+.btn-clear:hover{color:var(--text);border-color:var(--border3)}
+.form-err{font-family:var(--fm);font-size:11px;color:var(--red)}
+
+/* LIVE QUEUE */
+.queue-card{background:var(--s1);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.queue-header{
+  padding:16px 24px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.queue-title{font-family:var(--fh);font-size:16px;font-weight:600}
+.queue-meta{font-family:var(--fm);font-size:10px;color:var(--muted);letter-spacing:1px}
+.queue-body{padding:8px 0}
+.q-item{
+  display:flex;align-items:center;gap:14px;padding:14px 24px;
+  border-bottom:1px solid var(--border);transition:background .15s;
+  animation:qIn .35s ease both;
+}
+.q-item:last-child{border-bottom:none}
+.q-item:hover{background:var(--s2)}
+@keyframes qIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+.q-pos{font-family:var(--fm);font-size:13px;color:var(--orange);width:28px;flex-shrink:0}
+.q-avatar{
+  width:36px;height:36px;border-radius:6px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fh);font-size:13px;font-weight:700;
+}
+.q-info{flex:1;min-width:0}
+.q-name{font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-detail{font-family:var(--fm);font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-status{
+  font-family:var(--fm);font-size:10px;padding:4px 10px;border-radius:3px;
+  border:1px solid;flex-shrink:0;letter-spacing:.5px;
+}
+.qs-r{color:var(--green);border-color:rgba(62,207,142,.3);background:rgba(62,207,142,.08)}
+.qs-w{color:var(--orange);border-color:rgba(232,98,26,.3);background:var(--orange-d)}
+.qs-s{color:var(--muted2);border-color:var(--border2);background:var(--s3)}
+.q-empty{padding:48px 24px;text-align:center;color:var(--muted);font-family:var(--fm);font-size:12px;letter-spacing:1px}
+
+/* OPERATOR PAGE */
+.op-page-wrap{max-width:1000px;margin:0 auto;padding:40px 24px 80px}
+.op-login{
+  max-width:400px;margin:0 auto;
+  background:var(--s1);border:1px solid var(--border);border-radius:12px;
+  padding:36px 28px;text-align:center;
+}
+.op-login h2{font-family:var(--fh);font-size:24px;font-weight:700;margin-bottom:8px}
+.op-login p{font-size:13px;color:var(--muted2);margin-bottom:28px}
+.op-dash{display:none}
+
+.dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.stat-card{
+  background:var(--s1);border:1px solid var(--border);border-radius:8px;
+  padding:16px 18px;
+}
+.stat-num{font-family:var(--fh);font-size:28px;font-weight:700;color:var(--orange);line-height:1}
+.stat-label{font-family:var(--fm);font-size:10px;color:var(--muted);margin-top:4px;letter-spacing:1px}
+
+.op-queue-card{background:var(--s1);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px}
+.op-queue-head{
+  padding:14px 20px;background:var(--s2);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.op-queue-head h3{font-family:var(--fh);font-size:16px;font-weight:600}
+.op-entry{
+  padding:16px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:16px;
+  animation:qIn .3s ease both;
+}
+.op-entry:last-child{border-bottom:none}
+.op-entry-info{flex:1;min-width:0}
+.op-entry-top{display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+.op-gamer{font-family:var(--fh);font-size:16px;font-weight:600}
+.op-tags-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.op-tag{font-family:var(--fm);font-size:10px;padding:2px 8px;border-radius:3px;border:1px solid}
+.op-tag-svc{color:var(--orange);border-color:rgba(232,98,26,.3);background:var(--orange-d)}
+.op-tag-map{color:var(--blue);border-color:rgba(78,158,255,.25);background:rgba(78,158,255,.08)}
+.op-tag-diff{color:var(--purple);border-color:rgba(192,132,252,.25);background:rgba(192,132,252,.08)}
+.op-tag-plat{color:var(--muted2);border-color:var(--border2);background:var(--s3)}
+.op-note{font-size:12px;color:var(--muted2);font-style:italic;line-height:1.5}
+.op-discord{font-family:var(--fm);font-size:11px;color:var(--blue);margin-top:4px}
+.op-time{font-family:var(--fm);font-size:10px;color:var(--muted);margin-top:2px}
+.op-actions{display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.op-btn{
+  padding:7px 14px;border-radius:5px;font-family:var(--fm);font-size:11px;
+  cursor:pointer;border:1px solid;transition:all .15s;letter-spacing:.5px;white-space:nowrap;
+}
+.op-btn-accept{color:var(--green);border-color:rgba(62,207,142,.3);background:rgba(62,207,142,.08)}
+.op-btn-accept:hover{background:rgba(62,207,142,.2)}
+.op-btn-done{color:var(--muted2);border-color:var(--border2);background:transparent}
+.op-btn-done:hover{color:var(--red);border-color:rgba(232,69,74,.35)}
+.op-btn-open{color:var(--orange);border-color:rgba(232,98,26,.3);background:var(--orange-d)}
+.op-btn-open:hover{background:rgba(232,98,26,.28)}
+
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--s2);border-radius:8px;margin-bottom:20px}
+.toggle-info .t-label{font-family:var(--fh);font-size:15px;font-weight:600}
+.toggle-info .t-sub{font-family:var(--fm);font-size:10px;color:var(--muted);margin-top:2px;letter-spacing:1px}
+.toggle{
+  width:44px;height:24px;background:var(--border3);border-radius:12px;
+  border:none;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0;
+}
+.toggle.on{background:var(--green)}
+.toggle::after{
+  content:'';position:absolute;top:3px;left:3px;
+  width:18px;height:18px;border-radius:50%;background:#fff;
+  transition:left .2s;
+}
+.toggle.on::after{left:23px}
+
+/* ABOUT PAGE */
+.about-wrap{max-width:780px;margin:0 auto;padding:60px 24px 80px}
+.about-hero{
+  text-align:center;padding:48px 0 60px;border-bottom:1px solid var(--border);margin-bottom:60px;
+}
+.about-hero h1{font-family:var(--fh);font-size:clamp(28px,5vw,52px);font-weight:700;margin-bottom:16px}
+.about-hero p{font-size:17px;color:var(--muted2);line-height:1.7;font-weight:300;max-width:580px;margin:0 auto}
+.about-blocks{display:flex;flex-direction:column;gap:48px}
+.about-block{display:grid;grid-template-columns:1fr 2fr;gap:32px;align-items:start}
+.ab-label{font-family:var(--fm);font-size:11px;color:var(--orange);letter-spacing:2px;padding-top:4px}
+.ab-content h3{font-family:var(--fh);font-size:22px;font-weight:600;margin-bottom:12px}
+.ab-content p{font-size:15px;color:var(--muted2);line-height:1.75;font-weight:300}
+.faq{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-item:last-child{border-bottom:none}
+.faq-q{
+  width:100%;padding:18px 20px;background:transparent;border:none;
+  color:var(--text);font-family:var(--fb);font-size:15px;font-weight:500;
+  text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+  transition:background .15s;
+}
+.faq-q:hover{background:var(--s2)}
+.faq-arr{font-family:var(--fm);color:var(--muted2);font-size:14px;transition:transform .2s;flex-shrink:0}
+.faq-item.open .faq-arr{transform:rotate(90deg);color:var(--orange)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  font-size:14px;color:var(--muted2);line-height:1.7;
+}
+.faq-a-inner{padding:0 20px 18px}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:28px;right:28px;z-index:900;
+  background:var(--s3);border:1px solid rgba(62,207,142,.3);border-radius:8px;
+  padding:14px 20px;font-family:var(--fm);font-size:12px;color:var(--green);
+  letter-spacing:.5px;
+  opacity:0;transform:translateY(12px);transition:all .3s;pointer-events:none;
+  max-width:320px;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* FOOTER */
+footer{
+  background:var(--s1);border-top:1px solid var(--border);
+  padding:32px;text-align:center;
+  font-family:var(--fm);font-size:11px;color:var(--muted);letter-spacing:1px;
+}
+footer a{color:var(--muted2);text-decoration:none}
+footer a:hover{color:var(--orange)}
+
+/* MOBILE NAV TOGGLE */
+.hamburger{display:none;background:none;border:1px solid var(--border2);border-radius:5px;padding:6px 10px;cursor:pointer;color:var(--text);font-size:16px}
+.mobile-nav{display:none}
+
+@media(max-width:700px){
+  .hamburger{display:block}
+  .nav-links,.nav-online,.nav-cta{display:none}
+  .mobile-nav{
+    display:none;position:fixed;top:60px;left:0;right:0;
+    background:var(--s1);border-bottom:1px solid var(--border);
+    padding:12px;z-index:499;flex-direction:column;gap:4px;
+  }
+  .mobile-nav.open{display:flex}
+  .mobile-nav .nav-link{display:block;padding:12px 16px;border-radius:6px;font-size:13px}
+  .form-grid{grid-template-columns:1fr}
+  .form-grid.cols3{grid-template-columns:1fr}
+  .dash-grid{grid-template-columns:1fr 1fr}
+  .about-block{grid-template-columns:1fr}
+  .hero-stats{gap:24px;flex-wrap:wrap;justify-content:center}
+  .steps-grid{grid-template-columns:1fr}
+  .step{border-right:none;border-bottom:1px solid var(--border)}
+  .step:last-child{border-bottom:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">
+    <div class="nav-skull">☠</div>
+    <div>
+      <div class="nav-title">DARK AETHER</div>
+      <div class="nav-sub">BO7 SERVICES</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link active" href="#" onclick="showPage('home');return false">HOME</a>
+    <a class="nav-link" href="#" onclick="showPage('queue');return false">BOOK A RUN</a>
+    <a class="nav-link" href="#" onclick="showPage('about');return false">ABOUT</a>
+    <a class="nav-link" href="#" onclick="showPage('operator');return false">OPERATOR</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <div class="nav-online"><div class="dot"></div><span id="nav-status">OPERATOR ONLINE</span></div>
+    <button class="nav-cta" onclick="showPage('queue')">BOOK NOW</button>
+  </div>
+  <button class="hamburger" onclick="toggleMobileNav()">☰</button>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <a class="nav-link" href="#" onclick="showPage('home');closeMobileNav();return false">HOME</a>
+  <a class="nav-link" href="#" onclick="showPage('queue');closeMobileNav();return false">BOOK A RUN</a>
+  <a class="nav-link" href="#" onclick="showPage('about');closeMobileNav();return false">ABOUT</a>
+  <a class="nav-link" href="#" onclick="showPage('operator');closeMobileNav();return false">OPERATOR</a>
+</div>
+
+<!-- ========== HOME PAGE ========== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div style="position:relative;z-index:2">
+      <div class="hero-eyebrow">BO7 ZOMBIES · PROFESSIONAL SERVICES</div>
+      <h1 class="hero-title">ENTER THE<br><span>DARK AETHER</span></h1>
+      <p class="hero-subtitle">Easter Eggs. Relics. Camos. Carries. One expert operator — fully guided runs so you actually finish what you started.</p>
+      <div class="hero-btns">
+        <button class="btn-big primary" onclick="showPage('queue')">BOOK A SESSION</button>
+        <button class="btn-big ghost" onclick="showPage('about')">HOW IT WORKS</button>
+      </div>
+      <div class="hero-stats">
+        <div class="h-stat">
+          <div class="h-stat-num" id="stat-runs">247</div>
+          <div class="h-stat-label">RUNS DONE</div>
+        </div>
+        <div class="h-stat">
+          <div class="h-stat-num">100%</div>
+          <div class="h-stat-label">COMPLETION RATE</div>
+        </div>
+        <div class="h-stat">
+          <div class="h-stat-num" id="stat-queue">3</div>
+          <div class="h-stat-label">IN QUEUE NOW</div>
+        </div>
+        <div class="h-stat">
+          <div class="h-stat-num">4</div>
+          <div class="h-stat-label">MAPS COVERED</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <div style="background:var(--s1);border-top:1px solid var(--border)">
+    <div class="section">
+      <div class="section-head">
+        <div class="eyebrow">WHAT WE DO</div>
+        <h2 class="section-title">Services Available</h2>
+        <p class="section-desc">Every run is guided start to finish. You play, the operator leads. No confusion, no getting stuck.</p>
+      </div>
+      <div class="services-grid">
+        <div class="svc-card featured">
+          <span class="svc-badge badge-hot">MOST REQUESTED</span>
+          <span class="svc-icon">🥚</span>
+          <div class="svc-name">Easter Egg Run</div>
+          <div class="svc-desc">Full main quest completion on any map. Operator walks you through every step live.</div>
+          <ul class="svc-features">
+            <li>All maps: Liberty Falls, Terminus, Citadelle, The Tomb</li>
+            <li>Step-by-step real-time guidance</li>
+            <li>Normal, Hard, and Nightmare difficulty</li>
+            <li>Solo or co-op compatible</li>
+          </ul>
+          <button class="svc-cta" onclick="showPage('queue')">Book EE Run</button>
+        </div>
+        <div class="svc-card">
+          <span class="svc-badge badge-pop">POPULAR</span>
+          <span class="svc-icon">🔮</span>
+          <div class="svc-name">Relic Unlocks</div>
+          <div class="svc-desc">Target any relic tier. Operator plans the most efficient route and gets you through it.</div>
+          <ul class="svc-features">
+            <li>All relic tiers available</li>
+            <li>Optimized routing per session</li>
+            <li>Paired with EE if needed</li>
+          </ul>
+          <button class="svc-cta" onclick="showPage('queue')">Book Relic Run</button>
+        </div>
+        <div class="svc-card">
+          <span class="svc-badge badge-new">CAMO FOCUSED</span>
+          <span class="svc-icon">🎨</span>
+          <div class="svc-name">Camo Grind</div>
+          <div class="svc-desc">Weapon-specific camo challenges cleared fast. Specify your weapon and target camo tier.</div>
+          <ul class="svc-features">
+            <li>Any weapon class</li>
+            <li>Gold, Diamond, Dark Matter paths</li>
+            <li>High round spawn farming</li>
+          </ul>
+          <button class="svc-cta" onclick="showPage('queue')">Book Camo Run</button>
+        </div>
+        <div class="svc-card">
+          <span class="svc-icon">⚡</span>
+          <div class="svc-name">Power Level Carry</div>
+          <div class="svc-desc">Fast round carry for XP, unlocks, and seasonal challenges. No requirements, just join and grind.</div>
+          <ul class="svc-features">
+            <li>High-round carry sessions</li>
+            <li>Battle pass XP boost</li>
+            <li>Challenge farming</li>
+          </ul>
+          <button class="svc-cta" onclick="showPage('queue')">Book Carry</button>
+        </div>
+        <div class="svc-card">
+          <span class="svc-icon">🌀</span>
+          <div class="svc-name">Dark Aether Bundle</div>
+          <div class="svc-desc">EE + Relics + Camo in a single extended session block. Best value, most coverage.</div>
+          <ul class="svc-features">
+            <li>Full session: EE + Relic + Camo</li>
+            <li>One booking, everything done</li>
+            <li>Scheduled session block</li>
+          </ul>
+          <button class="svc-cta" onclick="showPage('queue')">Book Bundle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="how-section">
+    <div class="section">
+      <div class="section-head">
+        <div class="eyebrow">THE PROCESS</div>
+        <h2 class="section-title">How It Works</h2>
+      </div>
+    </div>
+    <div class="steps-grid" style="max-width:1100px;margin:0 auto 80px;padding:0 32px">
+      <div class="step">
+        <div class="step-num">STEP 01</div>
+        <span class="step-icon">📋</span>
+        <div class="step-title">Configure Your Run</div>
+        <div class="step-text">Fill out the booking form — pick your service, map, difficulty, and leave notes for the operator. Takes 2 minutes.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 02</div>
+        <span class="step-icon">⏳</span>
+        <div class="step-title">Join the Queue</div>
+        <div class="step-text">You land in the live queue with your run pre-configured. No waiting around guessing — you're already briefed in.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 03</div>
+        <span class="step-icon">📡</span>
+        <div class="step-title">Operator Reaches Out</div>
+        <div class="step-text">When it's your turn, the operator contacts you via Discord or in-game invite. Everything's already set up from your booking.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 04</div>
+        <span class="step-icon">🏆</span>
+        <div class="step-title">Run It, Finish It</div>
+        <div class="step-text">Drop in, follow the guidance, and get it done. No confusion, no mid-run chaos. Just completion.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Dark Aether Services &nbsp;·&nbsp; BO7 Zombies Community &nbsp;·&nbsp; <a href="#" onclick="showPage('operator');return false">Operator Access</a></p>
+    <p style="margin-top:8px;font-size:10px">Not affiliated with Activision or Treyarch.</p>
+  </footer>
+</div>
+
+<!-- ========== QUEUE / BOOKING PAGE ========== -->
+<div class="page" id="page-queue">
+  <div class="queue-page-wrap">
+    <div class="page-hero">
+      <div class="eyebrow" style="margin-bottom:10px">BOOK A SESSION</div>
+      <h1>Join the Queue</h1>
+      <p>Configure your run below. You'll be added to the live queue — operator picks you up when it's your turn. No Discord required to get started.</p>
+    </div>
+
+    <!-- BOOKING FORM -->
+    <div class="booking-card">
+      <div class="book-section-title">
+        <div class="book-num">1</div>
+        Select Service
+      </div>
+      <div class="svc-select-grid" id="svc-grid">
+        <div class="svc-opt" data-svc="Easter Egg" onclick="selSvc(this)">
+          <div class="svc-opt-icon">🥚</div>
+          <div class="svc-opt-name">Easter Egg</div>
+          <div class="svc-opt-sub">FULL QUEST</div>
+        </div>
+        <div class="svc-opt" data-svc="Relic Run" onclick="selSvc(this)">
+          <div class="svc-opt-icon">🔮</div>
+          <div class="svc-opt-name">Relic Run</div>
+          <div class="svc-opt-sub">TIER UNLOCK</div>
+        </div>
+        <div class="svc-opt" data-svc="Camo Grind" onclick="selSvc(this)">
+          <div class="svc-opt-icon">🎨</div>
+          <div class="svc-opt-name">Camo Grind</div>
+          <div class="svc-opt-sub">WEAPON CAMOS</div>
+        </div>
+        <div class="svc-opt" data-svc="Power Carry" onclick="selSvc(this)">
+          <div class="svc-opt-icon">⚡</div>
+          <div class="svc-opt-name">Power Carry</div>
+          <div class="svc-opt-sub">XP BOOST</div>
+        </div>
+        <div class="svc-opt" data-svc="DA Bundle" onclick="selSvc(this)">
+          <div class="svc-opt-icon">🌀</div>
+          <div class="svc-opt-name">DA Bundle</div>
+          <div class="svc-opt-sub">ALL-IN-ONE</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-card">
+      <div class="book-section-title">
+        <div class="book-num">2</div>
+        Your Details
+      </div>
+      <div class="form-grid" style="margin-bottom:16px">
+        <div class="fgroup">
+          <label>Gamertag / Username</label>
+          <input type="text" id="f-gt" placeholder="e.g. NightmareSlayer99">
+        </div>
+        <div class="fgroup">
+          <label>Platform</label>
+          <select id="f-plat">
+            <option value="">Select platform...</option>
+            <option>PC (Battle.net)</option>
+            <option>PC (Steam)</option>
+            <option>PlayStation 5</option>
+            <option>Xbox Series X/S</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid" style="margin-bottom:16px">
+        <div class="fgroup">
+          <label>Map</label>
+          <select id="f-map">
+            <option value="">Choose map...</option>
+            <option>Liberty Falls</option>
+            <option>Terminus</option>
+            <option>Citadelle Des Morts</option>
+            <option>The Tomb</option>
+            <option>Any / Operator's Choice</option>
+          </select>
+        </div>
+        <div class="fgroup">
+          <label>Difficulty</label>
+          <div class="diff-row">
+            <button class="diff-b" onclick="setDiff(this,'Normal','dn')">Normal</button>
+            <button class="diff-b" onclick="setDiff(this,'Hard','dh')">Hard</button>
+            <button class="diff-b" onclick="setDiff(this,'Nightmare','dnm')">Nightmare</button>
+          </div>
+        </div>
+      </div>
+      <div class="form-grid" style="margin-bottom:16px">
+        <div class="fgroup">
+          <label>Discord Tag (optional)</label>
+          <input type="text" id="f-disc" placeholder="e.g. username or user#0001">
+        </div>
+        <div class="fgroup">
+          <label>Preferred Time / Timezone</label>
+          <input type="text" id="f-time" placeholder="e.g. Tonight 8PM CET, weekends OK">
+        </div>
+      </div>
+      <div class="form-grid cols1" style="margin-bottom:20px">
+        <div class="fgroup">
+          <label>Notes for Operator</label>
+          <textarea id="f-notes" placeholder="e.g. Need Citadelle EE, already done steps 1–3. Have mic. Can play after 7PM weekdays."></textarea>
+        </div>
+      </div>
+      <div class="submit-area">
+        <button class="btn-submit" onclick="submitQueue()">JOIN QUEUE</button>
+        <button class="btn-clear" onclick="clearBooking()">Clear</button>
+        <span class="form-err" id="f-err"></span>
+      </div>
+    </div>
+
+    <!-- LIVE QUEUE -->
+    <div class="queue-card">
+      <div class="queue-header">
+        <div class="queue-title">Live Queue</div>
+        <div class="queue-meta" id="q-count-label">3 WAITING</div>
+      </div>
+      <div class="queue-body" id="queue-body"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ABOUT PAGE ========== -->
+<div class="page" id="page-about">
+  <div class="about-wrap">
+    <div class="about-hero">
+      <div class="eyebrow" style="margin-bottom:14px">ABOUT THIS SERVICE</div>
+      <h1>Why This Exists</h1>
+      <p>BO7 Zombies is one of the most complex and rewarding game modes ever made. Easter eggs, relics, camo grinds — the content is incredible, but without guidance it's also a wall that stops most players cold. This portal exists to break down that wall.</p>
+    </div>
+    <div class="about-blocks">
+      <div class="about-block">
+        <div class="ab-label">THE OPERATOR</div>
+        <div class="ab-content">
+          <h3>Someone who actually knows the game</h3>
+          <p>The operator running these sessions has completed every main easter egg, knows every relic route, and has helped dozens of players get through content they'd been stuck on for weeks. This isn't boosting — it's guided co-op. You're in the game, doing the run, with someone next to you who's done it a hundred times.</p>
+        </div>
+      </div>
+      <div class="about-block">
+        <div class="ab-label">THE PROBLEM</div>
+        <div class="ab-content">
+          <h3>Discord isn't built for this</h3>
+          <p>Running a community service out of Discord means players sit in a member list with no idea what to do next. There's no structure, no way to signal intent before a session starts, and no queue. This portal solves that — players configure their run in advance, so by the time the operator logs in, everyone's already briefed and ready to drop.</p>
+        </div>
+      </div>
+      <div class="about-block">
+        <div class="ab-label">THE RULES</div>
+        <div class="ab-content">
+          <h3>How sessions work</h3>
+          <p>Book your run, join the queue, and wait for the operator to reach out. You'll need a working microphone for EE runs — communication mid-fight matters. Carry sessions are more relaxed. The operator sets the pace; your job is to show up, follow the lead, and not rage quit the Dark Aether step.</p>
+        </div>
+      </div>
+      <div class="about-block">
+        <div class="ab-label">FAQ</div>
+        <div class="ab-content">
+          <div class="faq">
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">Do I need to be good at zombies? <span class="faq-arr">›</span></button>
+              <div class="faq-a"><div class="faq-a-inner">Not at all. These sessions are designed for players who want to complete content, not compete. The operator will carry the knowledge — you just need to be in the game and responsive.</div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">Do I need a microphone? <span class="faq-arr">›</span></button>
+              <div class="faq-a"><div class="faq-a-inner">For Easter Egg runs: yes, strongly recommended. Real-time callouts during boss fights and puzzle steps make a huge difference. For camo grinds and carries: not required, text chat is fine.</div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">How long does an EE run take? <span class="faq-arr">›</span></button>
+              <div class="faq-a"><div class="faq-a-inner">Roughly 60–120 minutes depending on the map and difficulty. Citadelle on Nightmare is on the longer end. Liberty Falls Normal is often under 90 minutes with an experienced operator leading.</div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">What if I've already started the easter egg? <span class="faq-arr">›</span></button>
+              <div class="faq-a"><div class="faq-a-inner">Put it in the notes when you book. The operator can pick up from wherever you're at — just include which steps you've completed so the session starts at the right point.</div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">Is this free? <span class="faq-arr">›</span></button>
+              <div class="faq-a"><div class="faq-a-inner">This portal is community-based. Reach out to the operator directly via Discord for any arrangement details — sessions are not sold through this site.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <p>Dark Aether Services &nbsp;·&nbsp; BO7 Zombies Community &nbsp;·&nbsp; <a href="#" onclick="showPage('operator');return false">Operator Access</a></p>
+  </footer>
+</div>
+
+<!-- ========== OPERATOR PAGE ========== -->
+<div class="page" id="page-operator">
+  <div class="op-page-wrap">
+    <div class="page-hero">
+      <div class="eyebrow" style="margin-bottom:10px">OPERATOR PANEL</div>
+      <h1>Session Dashboard</h1>
+      <p>Manage the live queue, update your status, and view incoming run requests.</p>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="op-login-wrap">
+      <div class="op-login">
+        <div style="font-size:32px;margin-bottom:12px">🔐</div>
+        <h2>Operator Access</h2>
+        <p>Enter your operator PIN to access the dashboard.</p>
+        <div class="fgroup" style="margin-bottom:16px">
+          <label>Operator PIN</label>
+          <input type="password" id="op-pin" placeholder="Enter PIN" onkeydown="if(event.key==='Enter')opLogin()">
+        </div>
+        <button class="btn-submit" style="width:100%" onclick="opLogin()">ENTER DASHBOARD</button>
+        <p style="font-size:11px;color:var(--muted);margin-top:16px;font-family:var(--fm)">Demo PIN: 1234</p>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="op-dash" id="op-dash">
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="t-label">Accepting Sessions</div>
+          <div class="t-sub" id="toggle-sub">YOU ARE CURRENTLY ONLINE — QUEUE OPEN</div>
+        </div>
+        <button class="toggle on" id="status-toggle" onclick="toggleStatus()"></button>
+      </div>
+
+      <div class="dash-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="ds-queue">3</div>
+          <div class="stat-label">IN QUEUE</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="ds-today">6</div>
+          <div class="stat-label">RUNS TODAY</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">247</div>
+          <div class="stat-label">TOTAL RUNS</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">COMPLETION</div>
+        </div>
+      </div>
+
+      <div class="op-queue-card">
+        <div class="op-queue-head">
+          <h3>Current Queue</h3>
+          <span style="font-family:var(--fm);font-size:10px;color:var(--muted)" id="op-q-label">3 ENTRIES</span>
+        </div>
+        <div id="op-queue-entries"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// STATE
+let selSvcVal = '';
+let selDiffVal = '';
+let operatorOnline = true;
+const avatarColors = ['#E8621A','#3ecf8e','#4e9eff','#c084fc','#e8454a','#facc15'];
+const queue = [
+  {id:1, name:'ShadowReaper_X', platform:'PlayStation 5', svc:'Easter Egg', map:'Terminus', diff:'Nightmare', discord:'shadowreaper#4421', time:'Tonight 9PM CET', notes:'Done steps 1–3. Need boss fight help.', status:'ready'},
+  {id:2, name:'VoidWalker99', platform:'PC (Battle.net)', svc:'Camo Grind', map:'Liberty Falls', diff:'Normal', discord:'voidwalker99', time:'Anytime this weekend', notes:'Want Dark Matter on SMG class. Have 40% done.', status:'waiting'},
+  {id:3, name:'KryptonZed', platform:'Xbox Series X/S', svc:'Relic Run', map:'The Tomb', diff:'Hard', discord:'', time:'Friday evening', notes:'Need T5 relic. First time doing the tomb.', status:'configuring'},
+];
+
+// NAVIGATION
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const map = {home:0,queue:1,about:2,operator:3};
+  document.querySelectorAll('.nav-link')[map[id]]?.classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='queue') renderQueue();
+  if(id==='operator') renderOpQueue();
+}
+
+function toggleMobileNav(){document.getElementById('mobile-nav').classList.toggle('open')}
+function closeMobileNav(){document.getElementById('mobile-nav').classList.remove('open')}
+
+// SERVICE SELECT
+function selSvc(el) {
+  document.querySelectorAll('.svc-opt').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+  selSvcVal = el.dataset.svc;
+}
+
+// DIFFICULTY
+function setDiff(btn, val, cls) {
+  document.querySelectorAll('.diff-b').forEach(b => b.className = 'diff-b');
+  btn.classList.add(cls);
+  selDiffVal = val;
+}
+
+// SUBMIT QUEUE
+function submitQueue() {
+  const gt = document.getElementById('f-gt').value.trim();
+  const plat = document.getElementById('f-plat').value;
+  const map = document.getElementById('f-map').value;
+  const err = document.getElementById('f-err');
+  if (!gt) { err.textContent = '⚠ Enter your gamertag'; return; }
+  if (!selSvcVal) { err.textContent = '⚠ Pick a service'; return; }
+  if (!map) { err.textContent = '⚠ Select a map'; return; }
+  if (!selDiffVal) { err.textContent = '⚠ Choose a difficulty'; return; }
+  err.textContent = '';
+  queue.push({
+    id: Date.now(),
+    name: gt,
+    platform: plat || 'Unknown',
+    svc: selSvcVal,
+    map: map,
+    diff: selDiffVal,
+    discord: document.getElementById('f-disc').value.trim(),
+    time: document.getElementById('f-time').value.trim(),
+    notes: document.getElementById('f-notes').value.trim(),
+    status: 'ready'
+  });
+  renderQueue();
+  renderOpQueue();
+  document.getElementById('ds-queue').textContent = queue.length;
+  document.getElementById('stat-queue').textContent = queue.length;
+  showToast('You\'re in the queue! Operator will reach out when it\'s your turn.');
+  clearBooking();
+}
+
+function clearBooking() {
+  ['f-gt','f-disc','f-time','f-notes'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f-plat').value = '';
+  document.getElementById('f-map').value = '';
+  document.getElementById('f-err').textContent = '';
+  document.querySelectorAll('.svc-opt').forEach(c => c.classList.remove('sel'));
+  document.querySelectorAll('.diff-b').forEach(b => b.className = 'diff-b');
+  selSvcVal = ''; selDiffVal = '';
+}
+
+// RENDER PUBLIC QUEUE
+function renderQueue() {
+  const body = document.getElementById('queue-body');
+  const smap = {ready:'qs-r',waiting:'qs-w',configuring:'qs-s'};
+  const slabel = {ready:'READY',waiting:'WAITING',configuring:'SETTING UP'};
+  if (!queue.length) { body.innerHTML = '<div class="q-empty">QUEUE EMPTY — BE FIRST TO BOOK</div>'; return; }
+  body.innerHTML = queue.map((q,i) => {
+    const c = avatarColors[i % avatarColors.length];
+    const init = q.name.slice(0,2).toUpperCase();
+    return `<div class="q-item">
+      <div class="q-pos">#${i+1}</div>
+      <div class="q-avatar" style="background:${c}22;border:1px solid ${c}55;color:${c}">${init}</div>
+      <div class="q-info">
+        <div class="q-name">${q.name}</div>
+        <div class="q-detail">${q.svc} · ${q.map} · ${q.diff}</div>
+      </div>
+      <div class="q-status ${smap[q.status]}">${slabel[q.status]}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('q-count-label').textContent = queue.length + ' WAITING';
+}
+
+// OPERATOR LOGIN
+function opLogin() {
+  const pin = document.getElementById('op-pin').value;
+  if (pin === '1234') {
+    document.getElementById('op-login-wrap').style.display = 'none';
+    document.getElementById('op-dash').style.display = 'block';
+    renderOpQueue();
+  } else {
+    showToast('Incorrect PIN');
+  }
+}
+
+// RENDER OPERATOR QUEUE
+function renderOpQueue() {
+  const cont = document.getElementById('op-queue-entries');
+  if (!cont) return;
+  document.getElementById('op-q-label').textContent = queue.length + ' ENTRIES';
+  document.getElementById('ds-queue').textContent = queue.length;
+  if (!queue.length) { cont.innerHTML = '<div class="q-empty">NO ENTRIES IN QUEUE</div>'; return; }
+  cont.innerHTML = queue.map((q,i) => `
+    <div class="op-entry" id="op-e-${q.id}">
+      <div class="op-entry-info">
+        <div class="op-entry-top">
+          <div class="op-gamer">${q.name}</div>
+        </div>
+        <div class="op-tags-row">
+          <span class="op-tag op-tag-svc">${q.svc}</span>
+          <span class="op-tag op-tag-map">${q.map}</span>
+          <span class="op-tag op-tag-diff">${q.diff}</span>
+          <span class="op-tag op-tag-plat">${q.platform}</span>
+        </div>
+        ${q.notes ? `<div class="op-note">"${q.notes}"</div>` : ''}
+        ${q.discord ? `<div class="op-discord">Discord: ${q.discord}</div>` : ''}
+        ${q.time ? `<div class="op-time">Preferred: ${q.time}</div>` : ''}
+      </div>
+      <div class="op-actions">
+        <button class="op-btn op-btn-accept" onclick="opAccept(${q.id})">ACCEPT</button>
+        <button class="op-btn op-btn-done" onclick="opDone(${q.id})">REMOVE</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function opAccept(id) {
+  const q = queue.find(x => x.id === id);
+  if (q) { q.status = 'ready'; renderOpQueue(); renderQueue(); showToast('Session accepted — reach out to ' + q.name); }
+}
+
+function opDone(id) {
+  const idx = queue.findIndex(x => x.id === id);
+  if (idx !== -1) {
+    queue.splice(idx, 1);
+    renderOpQueue(); renderQueue();
+    document.getElementById('ds-queue').textContent = queue.length;
+    document.getElementById('stat-queue').textContent = queue.length;
+    const t = parseInt(document.getElementById('ds-today').textContent) + 1;
+    document.getElementById('ds-today').textContent = t;
+    showToast('Run marked complete. +1 to today\'s count.');
+  }
+}
+
+// OPERATOR STATUS TOGGLE
+function toggleStatus() {
+  operatorOnline = !operatorOnline;
+  const btn = document.getElementById('status-toggle');
+  const sub = document.getElementById('toggle-sub');
+  const navStatus = document.getElementById('nav-status');
+  const navOnline = navStatus.parentElement;
+  if (operatorOnline) {
+    btn.classList.add('on');
+    sub.textContent = 'YOU ARE CURRENTLY ONLINE — QUEUE OPEN';
+    navStatus.textContent = 'OPERATOR ONLINE';
+    navOnline.style.color = 'var(--green)';
+  } else {
+    btn.classList.remove('on');
+    sub.textContent = 'YOU ARE OFFLINE — QUEUE PAUSED';
+    navStatus.textContent = 'OPERATOR OFFLINE';
+    navOnline.style.color = 'var(--red)';
+  }
+}
+
+// FAQ
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const ans = item.querySelector('.faq-a');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(fi => {
+    fi.classList.remove('open');
+    fi.querySelector('.faq-a').style.maxHeight = '0';
+  });
+  if (!isOpen) {
+    item.classList.add('open');
+    ans.style.maxHeight = ans.scrollHeight + 'px';
+  }
+}
+
+// TOAST
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3800);
+}
+
+// INIT
+renderQueue();
+</script>
+</body>
+</html>

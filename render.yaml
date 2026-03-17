@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: bo7-portal
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: node server/index.js
+    envVars:
+      - key: OPERATOR_PASSWORD
+        value: darkaeth3r
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: NODE_ENV
+        value: production
