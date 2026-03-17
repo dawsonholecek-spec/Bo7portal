@@ -18,7 +18,6 @@ EXPOSE 3001
 
 # Data directory for SQLite
 RUN mkdir -p /app/server
-VOLUME ["/app/server"]
 
 ENV NODE_ENV=production
 ENV PORT=3001
