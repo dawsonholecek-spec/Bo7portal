@@ -7,7 +7,7 @@ const SVCS = [
   { icon: '⚡', name: 'Power Carry', sub: 'XP BOOST' },
   { icon: '🌀', name: 'DA Bundle', sub: 'ALL-IN-ONE' },
 ]
-const MAPS = ['Liberty Falls', 'Terminus', 'Citadelle Des Morts', 'The Tomb', "Any / Operator's Choice"]
+const MAPS = ['Paradox Junction', 'Astra Malorum', 'Ashes of the Dammed', "Any / Operator's Choice"]
 const PLATFORMS = ['PC (Battle.net)', 'PC (Steam)', 'PlayStation 5', 'Xbox Series X/S']
 const DIFFS = [{ label: 'Normal', cls: 'green' }, { label: 'Hard', cls: 'orange' }, { label: 'Nightmare', cls: 'red' }]
 const AVATAR_COLORS = ['#E8621A', '#3ecf8e', '#4e9eff', '#c084fc', '#e8454a', '#facc15']
